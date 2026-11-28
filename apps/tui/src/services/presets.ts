@@ -1,0 +1,22 @@
+import {
+  AVAILABLE_PRESETS,
+  buildCustomPythonJobSpec,
+  buildPresetMatrixMultSpec,
+  buildPresetMonteCarloSpec,
+  buildPresetWasmSpec,
+  type PresetConfig,
+} from "@sharedots/presets";
+
+export { AVAILABLE_PRESETS, buildCustomPythonJobSpec, type PresetConfig };
+
+export function buildMatrixMultJobSpec(
+  options: Parameters<typeof buildPresetMatrixMultSpec>[0],
+) {
+  return buildPresetMatrixMultSpec({
+    ...options,
+    aggregationType: options.aggregationType ?? "concat-npy-rows",
+  });
+}
+
+export const buildMonteCarloJobSpec = buildPresetMonteCarloSpec;
+export const buildWasmJobSpec = buildPresetWasmSpec;
