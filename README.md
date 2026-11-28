@@ -33,7 +33,7 @@
 
 ---
 
-## Platform Previews
+## 👀 Platform Previews
 
 > Live captures from [`https://sharedots.vercel.app/`](https://sharedots.vercel.app/), the Ink v5 Terminal UI (`apps/tui`), and compiled RemoteDots AI Android builds.
 
@@ -90,47 +90,46 @@
 
 ---
 
-## Table of Contents
+## 📋 Table of Contents
 
 | # | Section | Scope |
 |:---:|:---|:---|
-| 1 | [Platform Previews](#platform-previews) | Live captures across web, 3D mesh, TUI, downloads, and Android |
-| 2 | [Why Sharedots — Open-Source Vision &amp; Thesis](#why-sharedots--open-source-vision--thesis) | Problem statement, open-source principles, and unified compute+control goal |
-| 3 | [Feasibility, Economic &amp; Technical Viability](#feasibility-economic--technical-viability) | Cost comparison, fault tolerance, sandbox safety, and production viability |
-| 4 | [Step-by-Step Installation &amp; Usage Playbook](#step-by-step-installation--usage-playbook) | Zero-to-cluster guide for prebuilt APK/EXE, CLI/TUI, and multi-device ML |
-| 5 | [Core Compute Mesh Architecture](#core-compute-mesh-architecture) | Control plane, data plane, scheduling, work-stealing, and lifecycle |
-| 3 | [Distributed ML &amp; Execution Engines](#distributed-ml--execution-engines) | Pooled multi-machine ML training, Python `@remote`, WASI WASM, OCI |
-| 4 | [Wire Protocol &amp; Cryptographic Security](#wire-protocol--cryptographic-security) | Zod schemas, 256 KB MsgPack frames, HMAC-SHA256, chunked HTTP artifacts |
-| 5 | [Web Control Plane, Telemetry &amp; Auth/2FA](#web-control-plane-telemetry--auth2fa) | Next.js `:3000`, Express/MongoDB `:8000`, TOTP 2FA, Judge &amp; Demo modes |
-| 6 | [Remote-Dots &amp; RemoteDots AI Subsystems](#remote-dots--remotedots-ai-subsystems) | Standard 60fps P2P streaming vs. Pro autonomous AI desktop/mobile control |
-| 7 | [Compiled Releases &amp; Binary Matrix (APK &amp; EXE)](#compiled-releases--binary-matrix-apk--exe) | Exact APK/EXE versions, ABIs, SHA-256 checksums, GitHub Release links |
-| 8 | [SEO &amp; Search Console Architecture](#seo--search-console-architecture) | Next.js `sitemap.xml`, `robots.txt`, OpenGraph, Google verification |
-| 9 | [Database Schemas (SQLite &amp; MongoDB)](#database-schemas-sqlite--mongodb) | ER diagram and full specification across 7 SQLite + 5 MongoDB models |
-| 10 | [Complete API Reference](#complete-api-reference) | Coordinator `:4000`, Auth `:8000`, and Next.js `:3000` BFF endpoints |
-| 11 | [Developer SDKs, CLI &amp; Ink TUI](#developer-sdks-cli--ink-tui) | TypeScript SDK, Python `@remote`, `sharedots` CLI flags, TUI keybindings |
-| 12 | [Tech Stack &amp; Monorepo Layout](#tech-stack--monorepo-layout) | Full dependency matrix and directory map |
-| 13 | [Benchmarks, Testing &amp; CI/CD](#benchmarks-testing--cicd) | Measured 2048² matmul, 6-suite verification scorecard, 3-job GitHub Actions |
-| 14 | [Configuration, Deployment &amp; Quick Start](#configuration-deployment--quick-start) | Environment variables, Docker Compose, 3-terminal launch, Tailscale mesh |
-| 15 | [Distributed ML Topologies &amp; Workload Catalog](#distributed-ml-topologies--workload-catalog) | Data/Model/Pipeline parallelism, `.npy` aggregation, and 8 runnable examples |
-| 16 | [Rust Daemon Internals &amp; Sandbox Isolation](#rust-daemon-internals--sandbox-isolation) | 22-module Rust worker crate, Wasmtime WASI bounds, and OCI isolation |
-| 17 | [Coordinator &amp; Auth Backend Internals](#coordinator--auth-backend-internals) | Coordinator subsystems, Express middleware stack, and security controls |
-| 18 | [Operational Runbooks &amp; Troubleshooting](#operational-runbooks--troubleshooting) | Multi-device Tailscale mesh, Render vs. local, and daemon diagnostics |
-| 19 | [Protocol JSON Schemas &amp; Golden Fixtures](#protocol-json-schemas--golden-fixtures) | All 22 Zod-generated schemas and TypeScript/Rust MsgPack parity fixtures |
-| 20 | [RemoteDots AI Agent Tools &amp; Mobile Specs](#remotedots-ai-agent-tools--mobile-specs) | 33 automation tools, 5 screen layouts, vision/STT backends, and safety rules |
-| 21 | [Workspace Packages, Scripts &amp; Port Matrix](#workspace-packages-scripts--port-matrix) | Full pnpm/Cargo workspace inventory, npm scripts, and port allocation |
-| 22 | [Cross-Machine Tailscale Mesh Architecture](#cross-machine-tailscale-mesh-architecture) | Zero-port-forward multi-laptop networking and peer latency diagnostics |
-| 23 | [Web Frontend App Router &amp; Component Tree](#web-frontend-app-router--component-tree) | Complete Next.js 14 page map, auth routes, and dashboard modules |
-| 24 | [End-to-End 8-Step Acceptance Pipeline](#end-to-end-8-step-acceptance-pipeline) | Exact automated verification sequence in `scripts/e2e.sh` |
-| 25 | [Artifact Store, LRU Cache &amp; Range Resume](#artifact-store-lru-cache--range-resume) | Chunked SHA-256 data plane, TTL eviction, and worker disk cache |
-| 26 | [Mobile AI Settings &amp; Subscription Routing](#mobile-ai-settings--subscription-routing) | Dual-model SUB routing, vision backends, and mobile UI previews |
-| 27 | [Audit Scorecard &amp; Production Hardening](#audit-scorecard--production-hardening) | Security checklist, SSRF/secret hygiene, and deployment gates |
-| 28 | [Declarative `JobSpec v1` Contract](#declarative-jobspec-v1-contract) | Exact runtime enums, execution strategies, resource bounds, and retry limits |
-| 29 | [Verified Host &amp; Toolchain Matrix](#verified-host--toolchain-matrix) | Tested OS, compiler, runtime, and Android/Windows build toolchains |
-| 30 | [Roadmap, Governance &amp; Contributors](#roadmap-governance--contributors) | Milestones M0–M14, security/privacy policies, and core engineering team |
-
+| 1 | [👀 Platform Previews](#-platform-previews) | Live captures across web, 3D mesh, TUI, downloads, and Android |
+| 2 | [🌍 Why Sharedots — Open-Source Vision &amp; Thesis](#-why-sharedots--open-source-vision--thesis) | Problem statement, open-source principles, and unified compute+control goal |
+| 3 | [📊 Feasibility, Economic &amp; Technical Viability](#-feasibility-economic--technical-viability) | Cost comparison, fault tolerance, sandbox safety, and production viability |
+| 4 | [🚀 Step-by-Step Installation &amp; Usage Playbook](#-step-by-step-installation--usage-playbook) | Zero-to-cluster guide for prebuilt APK/EXE, CLI/TUI, and multi-device ML |
+| 5 | [🏛️ Core Compute Mesh Architecture](#-core-compute-mesh-architecture) | Control plane, data plane, scheduling, work-stealing, and lifecycle |
+| 6 | [🧠 Distributed ML &amp; Execution Engines](#-distributed-ml--execution-engines) | Pooled multi-machine ML training, Python `@remote`, WASI WASM, OCI |
+| 7 | [🔐 Wire Protocol &amp; Cryptographic Security](#-wire-protocol--cryptographic-security) | Zod schemas, 256 KB MsgPack frames, HMAC-SHA256, chunked HTTP artifacts |
+| 8 | [🖥️ Web Control Plane, Telemetry &amp; Auth/2FA](#-web-control-plane-telemetry--auth2fa) | Next.js `:3000`, Express/MongoDB `:8000`, TOTP 2FA, Judge & Demo modes |
+| 9 | [🤖 Remote-Dots &amp; RemoteDots AI Subsystems](#-remote-dots--remotedots-ai-subsystems) | Standard 60fps P2P streaming vs. Pro autonomous AI desktop/mobile control |
+| 10 | [📦 Compiled Releases &amp; Binary Matrix (APK &amp; EXE)](#-compiled-releases--binary-matrix-apk--exe) | Exact APK/EXE versions, ABIs, SHA-256 checksums, GitHub Release links |
+| 11 | [🔍 SEO &amp; Search Console Architecture](#-seo--search-console-architecture) | Next.js `sitemap.xml`, `robots.txt`, OpenGraph, Google verification |
+| 12 | [🗄️ Database Schemas (SQLite &amp; MongoDB)](#-database-schemas-sqlite--mongodb) | ER diagram and full specification across 7 SQLite + 5 MongoDB models |
+| 13 | [📡 Complete API Reference](#-complete-api-reference) | Coordinator `:4000`, Auth `:8000`, and Next.js `:3000` BFF endpoints |
+| 14 | [💻 Developer SDKs, CLI &amp; Ink TUI](#-developer-sdks-cli--ink-tui) | TypeScript SDK, Python `@remote`, `sharedots` CLI flags, TUI keybindings |
+| 15 | [⚡ Tech Stack &amp; Monorepo Layout](#-tech-stack--monorepo-layout) | Full dependency matrix and directory map |
+| 16 | [🧬 Benchmarks, Testing &amp; CI/CD](#-benchmarks-testing--cicd) | Measured 2048² matmul, 6-suite verification scorecard, 3-job GitHub Actions |
+| 17 | [🔧 Configuration, Deployment &amp; Quick Start](#-configuration-deployment--quick-start) | Environment variables, Docker Compose, 3-terminal launch, Tailscale mesh |
+| 18 | [🕸️ Distributed ML Topologies &amp; Workload Catalog](#-distributed-ml-topologies--workload-catalog) | Data/Model/Pipeline parallelism, `.npy` aggregation, and 8 runnable examples |
+| 19 | [⚙️ Rust Daemon Internals &amp; Sandbox Isolation](#-rust-daemon-internals--sandbox-isolation) | 22-module Rust worker crate, Wasmtime WASI bounds, and OCI isolation |
+| 20 | [🧭 Coordinator &amp; Auth Backend Internals](#-coordinator--auth-backend-internals) | Coordinator subsystems, Express middleware stack, and security controls |
+| 21 | [🛠️ Operational Runbooks &amp; Troubleshooting](#-operational-runbooks--troubleshooting) | Multi-device Tailscale mesh, Render vs. local, and daemon diagnostics |
+| 22 | [📜 Protocol JSON Schemas &amp; Golden Fixtures](#-protocol-json-schemas--golden-fixtures) | All 22 Zod-generated schemas and TypeScript/Rust MsgPack parity fixtures |
+| 23 | [📱 RemoteDots AI Agent Tools &amp; Mobile Specs](#-remotedots-ai-agent-tools--mobile-specs) | 33 automation tools, 5 screen layouts, vision/STT backends, and safety rules |
+| 24 | [📁 Workspace Packages, Scripts &amp; Port Matrix](#-workspace-packages-scripts--port-matrix) | Full pnpm/Cargo workspace inventory, npm scripts, and port allocation |
+| 25 | [🌐 Cross-Machine Tailscale Mesh Architecture](#-cross-machine-tailscale-mesh-architecture) | Zero-port-forward multi-laptop networking and peer latency diagnostics |
+| 26 | [🧩 Web Frontend App Router &amp; Component Tree](#-web-frontend-app-router--component-tree) | Complete Next.js 14 page map, auth routes, and dashboard modules |
+| 27 | [✅ End-to-End 8-Step Acceptance Pipeline](#-end-to-end-8-step-acceptance-pipeline) | Exact automated verification sequence in `scripts/e2e.sh` |
+| 28 | [💾 Artifact Store, LRU Cache &amp; Range Resume](#-artifact-store-lru-cache--range-resume) | Chunked SHA-256 data plane, TTL eviction, and worker disk cache |
+| 29 | [🎛️ Mobile AI Settings &amp; Subscription Routing](#-mobile-ai-settings--subscription-routing) | Dual-model SUB routing, vision backends, and mobile UI previews |
+| 30 | [🛡️ Audit Scorecard &amp; Production Hardening](#-audit-scorecard--production-hardening) | Security checklist, SSRF/secret hygiene, and deployment gates |
+| 31 | [📄 Declarative `JobSpec v1` Contract](#-declarative-jobspec-v1-contract) | Exact runtime enums, execution strategies, resource bounds, and retry limits |
+| 32 | [🧪 Verified Host &amp; Toolchain Matrix](#-verified-host--toolchain-matrix) | Tested OS, compiler, runtime, and Android/Windows build toolchains |
+| 33 | [🗺️ Roadmap, Governance &amp; Contributors](#-roadmap-governance--contributors) | Milestones M0–M14, security/privacy policies, and core engineering team |
 ---
 
-## Why Sharedots — Open-Source Vision & Thesis
+## 🌍 Why Sharedots — Open-Source Vision & Thesis
 
 ### 1. The Idle Compute Paradox
 
@@ -155,7 +154,7 @@ Sharedots is released under the **Apache License 2.0** (`LICENSE`) with zero pro
 
 ---
 
-## Feasibility, Economic & Technical Viability
+## 📊 Feasibility, Economic & Technical Viability
 
 ### 1. Four-Pillar Feasibility Analysis
 
@@ -176,7 +175,7 @@ flowchart LR
 
 ---
 
-## Step-by-Step Installation & Usage Playbook
+## 🚀 Step-by-Step Installation & Usage Playbook
 
 Choose **Track A** (prebuilt `.exe` & `.apk` installers in 60 seconds), **Track B** (full distributed compute mesh & ML from source), or combine both across your devices.
 
@@ -242,7 +241,7 @@ flowchart LR
 
 ---
 
-## Core Compute Mesh Architecture
+## 🏛️ Core Compute Mesh Architecture
 
 Sharedots eliminates single-machine bottlenecks by federating heterogeneous hardware (developer laptops, lab workstations, cloud VMs, and edge nodes) into isolated cryptographic **Compute Rooms**. Every machine runs an autonomous **Rust Worker Daemon** (`sharedots-daemon`) that advertises live CPU, RAM, GPU, and runtime capabilities to a stateful **Coordinator Control Plane** over binary MessagePack WebSockets, while transferring large tensors and model artifacts out-of-band over a resumable, SHA-256-verified HTTP Data Plane.
 
@@ -355,7 +354,7 @@ stateDiagram-v2
 
 ---
 
-## Distributed ML & Execution Engines
+## 🧠 Distributed ML & Execution Engines
 
 Sharedots's primary engineering goal is **pooling idle compute across everyday machines to run distributed numerical pipelines and train machine learning models across clusters** without requiring expensive homogeneous cloud instances. Workloads execute inside pluggable, resource-guarded runtimes managed by the Rust worker daemon (`crates/sharedots-daemon`) and TypeScript engine abstractions (`engines/*`).
 
@@ -406,7 +405,7 @@ flowchart LR
 
 ---
 
-## Wire Protocol & Cryptographic Security
+## 🔐 Wire Protocol & Cryptographic Security
 
 All control-plane and data-plane contracts are generated from a single TypeScript Zod source of truth (`packages/protocol`) and verified against canonical binary fixtures across both **Node.js (`msgpackr`)** and **Rust (`rmp-serde`)**.
 
@@ -450,7 +449,7 @@ Every WebSocket message uses a canonical MessagePack map envelope (`v: 1`, `id: 
 
 ---
 
-## Web Control Plane, Telemetry & Auth/2FA
+## 🖥️ Web Control Plane, Telemetry & Auth/2FA
 
 The web platform splits cleanly into the **Next.js 14 Control Plane (`apps/web-frontend`, port `3000`)** and the **Express + MongoDB Auth & Workspace Server (`apps/web-backend`, port `8000`)**.
 
@@ -521,7 +520,7 @@ sequenceDiagram
 
 ---
 
-## Remote-Dots & RemoteDots AI Subsystems
+## 🤖 Remote-Dots & RemoteDots AI Subsystems
 
 Alongside the distributed compute mesh, Sharedots ships two complementary **peer-to-peer remote workstation suites** under `services/` — cleanly separated into **Standard Remote-Dots** (direct ultra-low-latency desktop control) and **RemoteDots AI** (autonomous voice/text AI workstation execution + landscape virtual joystick):
 
@@ -571,7 +570,7 @@ flowchart LR
 
 ---
 
-## Compiled Releases & Binary Matrix (APK & EXE)
+## 📦 Compiled Releases & Binary Matrix (APK & EXE)
 
 All prebuilt Windows installers (`.exe`), portable archives (`.zip`), and signed Android builds (`.apk`) are stored via **Git LFS** inside [`compiled_apps/`](compiled_apps/README.md), mirrored to [`apps/web-frontend/public/downloads/`](apps/web-frontend/public/downloads/) for `/#download`, and published as versioned [**GitHub Releases**](https://github.com/Mausam5055/sharedots/releases).
 
@@ -613,7 +612,7 @@ sha256sum -c compiled_apps/SHA256SUMS.txt
 
 ---
 
-## SEO & Search Console Architecture
+## 🔍 SEO & Search Console Architecture
 
 The Next.js App Router frontend ([`apps/web-frontend`](apps/web-frontend)) implements full technical SEO, canonical URL normalization, dynamic XML sitemap generation, crawler gating, and Google Search Console ownership verification (documented in [`docs/22_SEO.md`](docs/22_SEO.md)).
 
@@ -642,7 +641,7 @@ The Next.js App Router frontend ([`apps/web-frontend`](apps/web-frontend)) imple
 
 ---
 
-## Database Schemas (SQLite & MongoDB)
+## 🗄️ Database Schemas (SQLite & MongoDB)
 
 Sharedots separates **ephemeral/cluster compute state** (stored in embedded **SQLite WAL** inside `apps/coordinator`) from **account, session, 2FA, and saved-room state** (stored in **MongoDB Atlas** inside `apps/web-backend`).
 
@@ -770,7 +769,7 @@ erDiagram
 
 ---
 
-## Complete API Reference
+## 📡 Complete API Reference
 
 ### 1. Coordinator Control & Data Plane (`apps/coordinator`, `:4000`)
 
@@ -840,7 +839,7 @@ erDiagram
 
 ---
 
-## Developer SDKs, CLI & Ink TUI
+## 💻 Developer SDKs, CLI & Ink TUI
 
 ### 1. Python `@remote` SDK (`packages/sdk-python`)
 
@@ -914,7 +913,7 @@ const result = await job.result();
 
 ---
 
-## Tech Stack & Monorepo Layout
+## ⚡ Tech Stack & Monorepo Layout
 
 ### 1. Core Compute, Protocol & Runtime Stack
 
@@ -986,7 +985,7 @@ sharedots/
 
 ---
 
-## Benchmarks, Testing & CI/CD
+## 🧬 Benchmarks, Testing & CI/CD
 
 ### 1. Honest Distributed Benchmark (`2048 × 2048 float32` Matrix Multiplication)
 
@@ -1023,7 +1022,7 @@ flowchart LR
 
 ---
 
-## Configuration, Deployment & Quick Start
+## 🔧 Configuration, Deployment & Quick Start
 
 ### 1. Environment Variables
 
@@ -1090,7 +1089,7 @@ sharedots join sd_join_<INVITE_CODE> --cpu-limit 75 --memory-limit 8192
 
 ---
 
-## Distributed ML Topologies & Workload Catalog
+## 🕸️ Distributed ML Topologies & Workload Catalog
 
 Sharedots is engineered from the ground up to pool CPU, RAM, and GPU capacity across heterogeneous machines for numerical computing and distributed machine learning workflows. Rather than forcing users onto expensive homogeneous cloud clusters, the Coordinator partitions tensors, batches, and hyperparameter sweeps across every online device in a Compute Room.
 
@@ -1153,7 +1152,7 @@ flowchart LR
 
 ---
 
-## Rust Daemon Internals & Sandbox Isolation
+## ⚙️ Rust Daemon Internals & Sandbox Isolation
 
 The **Rust Worker Daemon** (`crates/sharedots-daemon`) is a single compiled native binary designed for minimal idle footprint (`~10–15 MB` RSS), deterministic cross-language protocol parity, and strict sandboxing of remote workloads.
 
@@ -1199,7 +1198,7 @@ flowchart TD
 
 ---
 
-## Coordinator & Auth Backend Internals
+## 🧭 Coordinator & Auth Backend Internals
 
 ### 1. Coordinator Subsystems (`apps/coordinator/src/`)
 
@@ -1228,7 +1227,7 @@ flowchart TD
 
 ---
 
-## Operational Runbooks & Troubleshooting
+## 🛠️ Operational Runbooks & Troubleshooting
 
 | Symptom / Scenario | Root Cause | Exact Resolution |
 |:---|:---|:---|
@@ -1242,7 +1241,7 @@ flowchart TD
 
 ---
 
-## Protocol JSON Schemas & Golden Fixtures
+## 📜 Protocol JSON Schemas & Golden Fixtures
 
 Every wire message between TypeScript (`msgpackr`) and Rust (`rmp-serde`) is compiled from Zod schemas into 22 canonical JSON Schemas under [`packages/protocol/schema/`](packages/protocol/schema/) and regression-tested against 13 binary/JSON fixtures under [`packages/protocol/fixtures/`](packages/protocol/fixtures/).
 
@@ -1287,7 +1286,7 @@ Every wire message between TypeScript (`msgpackr`) and Rust (`rmp-serde`) is com
 
 ---
 
-## RemoteDots AI Agent Tools & Mobile Specs
+## 📱 RemoteDots AI Agent Tools & Mobile Specs
 
 ### 1. 33 Autonomous Agent Tool Categories
 
@@ -1312,7 +1311,7 @@ Every wire message between TypeScript (`msgpackr`) and Rust (`rmp-serde`) is com
 
 ---
 
-## Workspace Packages, Scripts & Port Matrix
+## 📁 Workspace Packages, Scripts & Port Matrix
 
 ### 1. Complete Workspace Inventory
 
@@ -1346,7 +1345,7 @@ Every wire message between TypeScript (`msgpackr`) and Rust (`rmp-serde`) is com
 
 ---
 
-## Cross-Machine Tailscale Mesh Architecture
+## 🌐 Cross-Machine Tailscale Mesh Architecture
 
 Sharedots operates seamlessly across laptops, university labs, home workstations, and cloud instances without manual router port forwarding by pairing **Room Invite Codes (`sd_join_`)** with **Tailscale WireGuard Mesh Networking**.
 
@@ -1386,7 +1385,7 @@ flowchart LR
 
 ---
 
-## Web Frontend App Router & Component Tree
+## 🧩 Web Frontend App Router & Component Tree
 
 ```mermaid
 flowchart TB
@@ -1411,7 +1410,7 @@ flowchart TB
 
 ---
 
-## End-to-End 8-Step Acceptance Pipeline
+## ✅ End-to-End 8-Step Acceptance Pipeline
 
 The automated acceptance suite ([`scripts/e2e.sh`](scripts/e2e.sh)) boots a full live cluster from scratch, runs distributed numerical and sandboxed workloads across two independent Rust daemons, injects a fatal `SIGKILL` failure mid-execution, and verifies zero leaked reservations:
 
@@ -1439,7 +1438,7 @@ flowchart LR
 
 ---
 
-## Artifact Store, LRU Cache & Range Resume
+## 💾 Artifact Store, LRU Cache & Range Resume
 
 Large model weights, `.npy` tensors, and WASM modules never travel over the WebSocket control channel. Instead, the **HTTP Artifact Store** (`apps/coordinator/src/artifacts/artifact-store.ts`) and the **Rust Worker LRU Cache** (`crates/sharedots-daemon/src/networking/artifacts.rs`) manage reliable, resumable binary distribution:
 
@@ -1460,7 +1459,7 @@ flowchart LR
 
 ---
 
-## Mobile AI Settings & Subscription Routing
+## 🎛️ Mobile AI Settings & Subscription Routing
 
 The RemoteDots AI Android app pairs dual-model routing (**Conversation Model** + **Execution Model**) with local desktop **CLI Subscription Mode (`SUB`)**, allowing operators to drive desktop coding, vision grounding, and voice commands using existing ChatGPT Plus/Pro, Claude Pro/Max, or Gemini Advanced logins:
 
@@ -1488,7 +1487,7 @@ The RemoteDots AI Android app pairs dual-model routing (**Conversation Model** +
 
 ---
 
-## Audit Scorecard & Production Hardening
+## 🛡️ Audit Scorecard & Production Hardening
 
 Verified against [`docs/19_AUDIT_1.md`](docs/19_AUDIT_1.md) and [`docs/11_SECURITY.md`](docs/11_SECURITY.md):
 
@@ -1503,7 +1502,7 @@ Verified against [`docs/19_AUDIT_1.md`](docs/19_AUDIT_1.md) and [`docs/11_SECURI
 
 ---
 
-## Declarative `JobSpec v1` Contract
+## 📄 Declarative `JobSpec v1` Contract
 
 Every distributed job — whether submitted via CLI (`sharedots job submit`), TypeScript SDK, or Python `@client.remote` — normalizes to the validated [`job-spec.schema.json`](packages/protocol/schema/job-spec.schema.json) contract:
 
@@ -1544,7 +1543,7 @@ Every distributed job — whether submitted via CLI (`sharedots job submit`), Ty
 
 ---
 
-## Verified Host & Toolchain Matrix
+## 🧪 Verified Host & Toolchain Matrix
 
 Baseline hardware & toolchain verification recorded in [`docs/14_VERIFICATION.md`](docs/14_VERIFICATION.md) and [`docs/10_REMOTEDOTS_AI_GUIDE.md`](docs/10_REMOTEDOTS_AI_GUIDE.md):
 
@@ -1560,7 +1559,7 @@ Baseline hardware & toolchain verification recorded in [`docs/14_VERIFICATION.md
 
 ---
 
-## Roadmap, Governance & Contributors
+## 🗺️ Roadmap, Governance & Contributors
 
 ### 1. Milestone Roadmap
 
