@@ -385,13 +385,13 @@ flowchart LR
 
 | Engine / Package | Runtime ID | Status | Parallelism & Isolation Capabilities | Source |
 |:---|:---|:---:|:---|:---|
-| **Python / NumPy Engine** | `python` | ✅ Active | `cloudpickle` closure serialization, `@client.remote`, `.map()`, `sd.gather()`, `.npy` row-block matrix aggregation, `RLIMIT_AS` + cross-platform RSS watchdog | [`engines/python/`](engines/python/) |
-| **Wasmtime WASI Engine** | `wasm` | ✅ Active | Deterministic fuel metering, `StoreLimits` memory caps, epoch preemption, `/input` read-only + `/output` read-write WASI preopen isolation | [`engines/wasm/`](engines/wasm/) |
-| **OCI Container Engine** | `container` | ✅ Active | Docker / Podman daemon probe, `--network=none` sandbox, NVIDIA Container Toolkit GPU passthrough detection | [`engines/container/`](engines/container/) |
-| **PyTorch Distributed Adapter** | `pytorch` | 🚧 Adapter (`M12`) | Planned strategies: `data-parallel` (All-Reduce DDP), `model-parallel` (layer sharding), `pipeline-parallel` (micro-batch stages) | [`engines/ml/pytorch/`](engines/ml/pytorch/index.ts) |
-| **TensorFlow Distributed Adapter** | `tensorflow` | 🚧 Adapter (`M12`) | Planned strategy: `data-parallel` (`MultiWorkerMirroredStrategy` parameter synchronization) | [`engines/ml/tensorflow/`](engines/ml/tensorflow/index.ts) |
-| **JAX SPMD Adapter** | `jax` | 🚧 Adapter (`M12`) | Structured `Executor` interface for `pmap` / multi-host `jax.distributed` mesh execution | [`engines/ml/jax/`](engines/ml/jax/index.ts) |
-| **Native GPU Kernel Engine** | `gpu` | 🚧 Adapter (`M11`) | Structured dispatch interface for `cuda`, `rocm`, and `metal` compute kernels (hardware discovery via `nvidia-smi` already active in daemon) | [`engines/gpu/`](engines/gpu/src/index.ts) |
+| <img src="https://img.shields.io/badge/-Python_/_NumPy-3776AB?logo=python&logoColor=white&style=flat-square" height="20"/> **Python / NumPy Engine** | `python` | <img src="https://img.shields.io/badge/-Active-059669?style=flat-square" height="20"/> | `cloudpickle` closure serialization, `@client.remote`, `.map()`, `sd.gather()`, `.npy` row-block matrix aggregation, `RLIMIT_AS` + cross-platform RSS watchdog | [`engines/python/`](engines/python/) |
+| <img src="https://img.shields.io/badge/-Wasmtime_WASI-654FF0?logo=webassembly&logoColor=white&style=flat-square" height="20"/> **Wasmtime WASI Engine** | `wasm` | <img src="https://img.shields.io/badge/-Active-059669?style=flat-square" height="20"/> | Deterministic fuel metering, `StoreLimits` memory caps, epoch preemption, `/input` read-only + `/output` read-write WASI preopen isolation | [`engines/wasm/`](engines/wasm/) |
+| <img src="https://img.shields.io/badge/-OCI_Container-2496ED?logo=docker&logoColor=white&style=flat-square" height="20"/> **OCI Container Engine** | `container` | <img src="https://img.shields.io/badge/-Active-059669?style=flat-square" height="20"/> | Docker / Podman daemon probe, `--network=none` sandbox, NVIDIA Container Toolkit GPU passthrough detection | [`engines/container/`](engines/container/) |
+| <img src="https://img.shields.io/badge/-PyTorch-EE4C2C?logo=pytorch&logoColor=white&style=flat-square" height="20"/> **PyTorch Distributed Adapter** | `pytorch` | <img src="https://img.shields.io/badge/-M12_Adapter-7C3AED?style=flat-square" height="20"/> | Planned strategies: `data-parallel` (All-Reduce DDP), `model-parallel` (layer sharding), `pipeline-parallel` (micro-batch stages) | [`engines/ml/pytorch/`](engines/ml/pytorch/index.ts) |
+| <img src="https://img.shields.io/badge/-TensorFlow-FF6F00?logo=tensorflow&logoColor=white&style=flat-square" height="20"/> **TensorFlow Distributed Adapter** | `tensorflow` | <img src="https://img.shields.io/badge/-M12_Adapter-7C3AED?style=flat-square" height="20"/> | Planned strategy: `data-parallel` (`MultiWorkerMirroredStrategy` parameter synchronization) | [`engines/ml/tensorflow/`](engines/ml/tensorflow/index.ts) |
+| <img src="https://img.shields.io/badge/-JAX_SPMD-009688?logo=google&logoColor=white&style=flat-square" height="20"/> **JAX SPMD Adapter** | `jax` | <img src="https://img.shields.io/badge/-M12_Adapter-7C3AED?style=flat-square" height="20"/> | Structured `Executor` interface for `pmap` / multi-host `jax.distributed` mesh execution | [`engines/ml/jax/`](engines/ml/jax/index.ts) |
+| <img src="https://img.shields.io/badge/-CUDA_/_ROCm_/_Metal-76B900?logo=nvidia&logoColor=white&style=flat-square" height="20"/> **Native GPU Kernel Engine** | `gpu` | <img src="https://img.shields.io/badge/-M11_Adapter-0EA5E9?style=flat-square" height="20"/> | Structured dispatch interface for `cuda`, `rocm`, and `metal` compute kernels (hardware discovery via `nvidia-smi` already active in daemon) | [`engines/gpu/`](engines/gpu/src/index.ts) |
 
 ### 3. Machine-Level Resource Guards & Hardware Pinning
 
@@ -563,11 +563,11 @@ flowchart LR
 
 | Component | Port / Backend | Capabilities & Configuration |
 |:---|:---|:---|
-| **Claude CLI Proxy** | `localhost:3456` | Routes `SUB` mode requests through authenticated `claude` CLI login (Claude Sonnet / Opus) |
-| **Gemini CLI Proxy** | `localhost:3457` | Routes `SUB` mode requests through authenticated `gemini` CLI login (Gemini 2.5 / 3 Flash) |
-| **OpenAI Codex Proxy** | `localhost:3458` | Reads active model slug from `~/.codex/config.toml` (fallback `~/.codex/models_cache.json`) with dynamic model lookup & tool-call routing |
-| **Vision Grounding** | `OmniParser + PyAutoGUI` / `Gemini Computer Use` / `Accessibility Tree` | Inspects screen coordinates and UI elements even when CLI proxy text sessions run in `NO VISION` mode |
-| **Built-in Skills** | `Skills` tab on Desktop | `ide-chat`, `web-research`, `office-documents`, `cli-command-patterns`, and `skill-authoring` |
+| <img src="https://img.shields.io/badge/-Anthropic_Claude-CC785C?logo=anthropic&logoColor=white&style=flat-square" height="20"/> **Claude CLI Proxy** | `localhost:3456` | Routes `SUB` mode requests through authenticated `claude` CLI login (Claude Sonnet / Opus) |
+| <img src="https://img.shields.io/badge/-Google_Gemini-4285F4?logo=googlegemini&logoColor=white&style=flat-square" height="20"/> **Gemini CLI Proxy** | `localhost:3457` | Routes `SUB` mode requests through authenticated `gemini` CLI login (Gemini 2.5 / 3 Flash) |
+| <img src="https://img.shields.io/badge/-OpenAI_Codex-412991?logo=openai&logoColor=white&style=flat-square" height="20"/> **OpenAI Codex Proxy** | `localhost:3458` | Reads active model slug from `~/.codex/config.toml` (fallback `~/.codex/models_cache.json`) with dynamic model lookup & tool-call routing |
+| <img src="https://img.shields.io/badge/-Vision_Grounding-7C3AED?logo=opencv&logoColor=white&style=flat-square" height="20"/> **Vision Grounding** | `OmniParser + PyAutoGUI` / `Gemini Computer Use` / `Accessibility Tree` | Inspects screen coordinates and UI elements even when CLI proxy text sessions run in `NO VISION` mode |
+| <img src="https://img.shields.io/badge/-Built--in_Skills-059669?logo=probot&logoColor=white&style=flat-square" height="20"/> **Built-in Skills** | `Skills` tab on Desktop | `ide-chat`, `web-research`, `office-documents`, `cli-command-patterns`, and `skill-authoring` |
 
 ---
 
@@ -579,12 +579,12 @@ All prebuilt Windows installers (`.exe`), portable archives (`.zip`), and signed
 
 | Product & Platform | Binary Filename | Version / Build | Package ID / Arch | Size | Direct GitHub Release |
 |:---|:---|:---|:---|---:|:---|
-| **Remote-Dots Windows Installer** | `Remote-Dots-Setup.exe` | `v1.5.3` | Windows `x64` SFX Installer | 31.37 MiB | [Download `remote-dots-v1.5.3`](https://github.com/Mausam5055/sharedots/releases/download/remote-dots-v1.5.3/Remote-Dots-Setup.exe) |
-| **Remote-Dots Windows Portable** | `sharedots-remote-win64.zip` | `v1.5.3` | Windows `x64` Portable ZIP | 31.11 MiB | [Download `remote-dots-v1.5.3`](https://github.com/Mausam5055/sharedots/releases/download/remote-dots-v1.5.3/sharedots-remote-win64.zip) |
-| **Remote-Dots Android APK** | `sharedots-remote-android.apk` | `v1.5.3` (`versionCode 71`) | `io.sharedots.remote` · `arm64-v8a` (SDK 22–36) | 28.40 MiB | [Download `remote-dots-v1.5.3`](https://github.com/Mausam5055/sharedots/releases/download/remote-dots-v1.5.3/sharedots-remote-android.apk) |
-| **RemoteDots AI Desktop (Stable)** | `RemoteDots-AI-Desktop-Setup.exe` | `v0.1.0-alpha.4` | Tauri 2 Windows `x64` NSIS | 47.04 MiB | [Download `alpha.4`](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-desktop-v0.1.0-alpha.4/RemoteDots-AI-Desktop-Setup.exe) |
-| **RemoteDots AI Desktop (Beta)** | `RemoteDots-AI-Desktop-Beta-Setup.exe` | `v0.1.0-alpha.4-beta` | Tauri 2 Windows `x64` NSIS | 47.05 MiB | [Download `alpha.4-beta`](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-desktop-v0.1.0-alpha.4/RemoteDots-AI-Desktop-Beta-Setup.exe) |
-| **RemoteDots AI Mobile APK** | `remotedots-ai-mobile.apk` | `v0.1.0-alpha.3` (`versionCode 1`) | `com.remotedots.ai.mobile` · Universal 4-ABI (SDK 24–36) | 164.39 MiB | [Download `alpha.3`](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-mobile-v0.1.0-alpha.3/remotedots-ai-mobile.apk) |
+| <img src="https://img.shields.io/badge/-Windows_x64-0078D4?logo=windows&logoColor=white&style=flat-square" height="20"/> **Remote-Dots Installer** | `Remote-Dots-Setup.exe` | `v1.5.3` | Windows `x64` SFX Installer | 31.37 MiB | [![Download](https://img.shields.io/badge/Download-v1.5.3_.exe-0F172A?style=flat-square&logo=github)](https://github.com/Mausam5055/sharedots/releases/download/remote-dots-v1.5.3/Remote-Dots-Setup.exe) |
+| <img src="https://img.shields.io/badge/-Windows_Portable-0078D4?logo=windows&logoColor=white&style=flat-square" height="20"/> **Remote-Dots Portable** | `sharedots-remote-win64.zip` | `v1.5.3` | Windows `x64` Portable ZIP | 31.11 MiB | [![Download](https://img.shields.io/badge/Download-v1.5.3_.zip-0F172A?style=flat-square&logo=github)](https://github.com/Mausam5055/sharedots/releases/download/remote-dots-v1.5.3/sharedots-remote-win64.zip) |
+| <img src="https://img.shields.io/badge/-Android_APK-3DDC84?logo=android&logoColor=black&style=flat-square" height="20"/> **Remote-Dots Mobile** | `sharedots-remote-android.apk` | `v1.5.3` (`code 71`) | `io.sharedots.remote` · `arm64-v8a` | 28.40 MiB | [![Download](https://img.shields.io/badge/Download-v1.5.3_.apk-16A34A?style=flat-square&logo=android&logoColor=white)](https://github.com/Mausam5055/sharedots/releases/download/remote-dots-v1.5.3/sharedots-remote-android.apk) |
+| <img src="https://img.shields.io/badge/-Tauri_2_NSIS-24C8DB?logo=tauri&logoColor=black&style=flat-square" height="20"/> **RemoteDots AI (Stable)** | `RemoteDots-AI-Desktop-Setup.exe` | `v0.1.0-alpha.4` | Windows `x64` NSIS | 47.04 MiB | [![Download](https://img.shields.io/badge/Download-alpha.4_.exe-7C3AED?style=flat-square&logo=github)](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-desktop-v0.1.0-alpha.4/RemoteDots-AI-Desktop-Setup.exe) |
+| <img src="https://img.shields.io/badge/-Tauri_2_Beta-7C3AED?logo=tauri&logoColor=white&style=flat-square" height="20"/> **RemoteDots AI (Beta)** | `RemoteDots-AI-Desktop-Beta-Setup.exe` | `v0.1.0-alpha.4-beta` | Windows `x64` NSIS | 47.05 MiB | [![Download](https://img.shields.io/badge/Download-alpha.4--beta_.exe-6D28D9?style=flat-square&logo=github)](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-desktop-v0.1.0-alpha.4/RemoteDots-AI-Desktop-Beta-Setup.exe) |
+| <img src="https://img.shields.io/badge/-Expo_Universal_APK-000020?logo=expo&logoColor=white&style=flat-square" height="20"/> **RemoteDots AI Mobile** | `remotedots-ai-mobile.apk` | `v0.1.0-alpha.3` (`code 1`) | `com.remotedots.ai.mobile` · 4-ABI | 164.39 MiB | [![Download](https://img.shields.io/badge/Download-alpha.3_.apk-7C3AED?style=flat-square&logo=android&logoColor=white)](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-mobile-v0.1.0-alpha.3/remotedots-ai-mobile.apk) |
 
 > **Unified Platform Release:** All 6 binaries plus [`SHA256SUMS.txt`](compiled_apps/SHA256SUMS.txt) are also bundled in the latest release [**`v0.1.0`**](https://github.com/Mausam5055/sharedots/releases/tag/v0.1.0).
 
@@ -920,25 +920,25 @@ const result = await job.result();
 
 | Category | Technology | Version / Crate | Role in Unified System |
 |:---|:---|:---|:---|
-| **Control Protocol** | TypeScript + Zod + `msgpackr` | TS 5.7 · Zod · `useRecords: false` | Generates 22 JSON Schemas; binary MessagePack frames `<= 256 KB` |
-| **Rust Worker Daemon** | Rust + Tokio + `tokio-tungstenite` | Rust 1.75+ (`Cargo.toml`) | Async WS client, process supervision, zero-overhead parallelism |
-| **Rust Serialization** | `serde` + `rmp-serde` | `to_vec_named` / `from_slice` | Byte-identical MsgPack map compatibility verified via golden fixtures |
-| **WASM Isolation** | Wasmtime | WASI Sandbox | Fuel metering, `StoreLimits`, epoch preemption, `/input` RO & `/output` RW |
-| **Hardware Telemetry** | `sysinfo` + `nvidia-smi` + OS probes | Cross-platform | CPU/RAM/CUDA/ROCm/Metal discovery + host iGPU/dGPU/Wi-Fi/Disk counters |
-| **Coordinator** | Node.js + `ws` + Pino | Node 20+ · `better-sqlite3` | Stateful room, scheduler, work-stealing, artifact store, and WAL persistence |
-| **Python Runtime** | Python + NumPy + `cloudpickle` | Python 3.11+ · NumPy 1.24+ | Closure serialization, `@remote` decorator, `.npy` row-block aggregation |
-| **Artifact Transport** | `reqwest` (Rust) + Node HTTP | Chunked + `Range` + SHA-256 | Resumable artifact transfers + LRU worker cache (`--cache-max-mb`) |
+| **Control Protocol** | <img src="https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-Zod-3E67B1?logo=zod&logoColor=white&style=flat-square" height="20"/> **Zod + msgpackr** | TS 5.7 · `useRecords: false` | Generates 22 JSON Schemas; binary MessagePack frames `<= 256 KB` |
+| **Rust Worker Daemon** | <img src="https://img.shields.io/badge/-Rust-CE422B?logo=rust&logoColor=white&style=flat-square" height="20"/> **Rust + Tokio** | Rust 1.75+ (`Cargo.toml`) | Async `tokio-tungstenite` WS client, supervision, zero-overhead parallelism |
+| **Rust Serialization** | <img src="https://img.shields.io/badge/-serde-CE422B?logo=rust&logoColor=white&style=flat-square" height="20"/> **serde + rmp-serde** | `to_vec_named` / `from_slice` | Byte-identical MsgPack map compatibility verified via golden fixtures |
+| **WASM Isolation** | <img src="https://img.shields.io/badge/-Wasmtime-654FF0?logo=webassembly&logoColor=white&style=flat-square" height="20"/> **Wasmtime WASI** | Wasmtime `36` | Fuel metering, `StoreLimits`, epoch preemption, `/input` RO & `/output` RW |
+| **Hardware Telemetry** | <img src="https://img.shields.io/badge/-NVIDIA_GPU-76B900?logo=nvidia&logoColor=white&style=flat-square" height="20"/> **sysinfo + nvidia-smi** | Cross-platform | CPU/RAM/CUDA/ROCm/Metal discovery + host iGPU/dGPU/Wi-Fi/Disk counters |
+| **Coordinator** | <img src="https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-SQLite-003B57?logo=sqlite&logoColor=white&style=flat-square" height="20"/> **Node + ws + SQLite** | Node 20+ · `better-sqlite3` · Pino | Stateful room, scheduler, work-stealing, artifact store, and WAL persistence |
+| **Python Runtime** | <img src="https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-NumPy-013243?logo=numpy&logoColor=white&style=flat-square" height="20"/> **NumPy + cloudpickle** | Python 3.11+ · NumPy 1.24+ | Closure serialization, `@remote` decorator, `.npy` row-block aggregation |
+| **Artifact Transport** | <img src="https://img.shields.io/badge/-HTTP_Range-0EA5E9?logo=cloudflare&logoColor=white&style=flat-square" height="20"/> **reqwest + Node HTTP** | Chunked + `Range` + SHA-256 | Resumable artifact transfers + LRU worker cache (`--cache-max-mb`) |
 
 ### 2. Web, Desktop, Mobile & DevOps Stack
 
 | Category | Technology | Role |
 |:---|:---|:---|
-| **Web Control Plane** | Next.js 14 + React + Tailwind + Recharts + GSAP + Lenis | Landing `/`, `/#download`, `/how-it-works`, `/animated-explainer`, `/dashboard`, SEO (`:3000`) |
-| **Auth & Account Server** | Express + MongoDB (Mongoose) + Passport JWT + `speakeasy` + Resend | Registration, email OTP, TOTP 2FA, backup codes, saved rooms, newsletter (`:8000`) |
-| **Terminal UI** | Ink v5 + React 18 | Keyboard-driven 5-tab console, QR onboarding, daemon tuner, log bridge |
-| **Desktop & Mobile (Remote-Dots)** | RustDesk (Rust + Flutter) | 60fps P2P hardware-encoded Windows & Android remote desktop (`v1.5.3`) |
-| **Desktop & Mobile (RemoteDots AI)** | Tauri 2 (NSIS) + Python Agent + Node CLI Proxy + Expo SDK 55 (RN 0.83) | Autonomous AI workstation execution, WebRTC + Tunnel, and virtual joystick (`0.1.0-alpha.*`) |
-| **Workspace & CI/CD** | pnpm workspaces (`10.31.0`) + Cargo workspace + GitHub Actions + Git LFS | Unified multi-language build, parallel test matrix, and binary release storage |
+| **Web Control Plane** | <img src="https://img.shields.io/badge/-Next.js-000000?logo=nextdotjs&logoColor=white&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-Tailwind-06B6D4?logo=tailwindcss&logoColor=white&style=flat-square" height="20"/> **Next.js 14 + Recharts + GSAP + Lenis** | Landing `/`, `/#download`, `/how-it-works`, `/animated-explainer`, `/dashboard`, SEO (`:3000`) |
+| **Auth & Account Server** | <img src="https://img.shields.io/badge/-Express-339933?logo=express&logoColor=white&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-MongoDB-47A248?logo=mongodb&logoColor=white&style=flat-square" height="20"/> **Express + MongoDB + TOTP + Resend** | Registration, email OTP, TOTP 2FA, backup codes, saved rooms, newsletter (`:8000`) |
+| **Terminal UI** | <img src="https://img.shields.io/badge/-Ink_TUI-111827?logo=windowsterminal&logoColor=white&style=flat-square" height="20"/> **Ink v5 + React 18** | Keyboard-driven 5-tab console, QR onboarding, daemon tuner, log bridge |
+| **Standard Remote-Dots** | <img src="https://img.shields.io/badge/-Flutter-02569B?logo=flutter&logoColor=white&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-Rust-CE422B?logo=rust&logoColor=white&style=flat-square" height="20"/> **RustDesk (Rust + Flutter)** | 60fps P2P hardware-encoded Windows & Android remote desktop (`v1.5.3`) |
+| **RemoteDots AI** | <img src="https://img.shields.io/badge/-Tauri_2-24C8DB?logo=tauri&logoColor=black&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-Expo-000020?logo=expo&logoColor=white&style=flat-square" height="20"/> **Tauri 2 + Python + Expo SDK 55** | Autonomous AI workstation execution, WebRTC + Tunnel, and virtual joystick (`0.1.0-alpha.*`) |
+| **Workspace & CI/CD** | <img src="https://img.shields.io/badge/-pnpm-F69220?logo=pnpm&logoColor=white&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-GitHub_Actions-2088FF?logo=githubactions&logoColor=white&style=flat-square" height="20"/> <img src="https://img.shields.io/badge/-Git_LFS-F64935?logo=gitlfs&logoColor=white&style=flat-square" height="20"/> **pnpm + Cargo + Actions + LFS** | Unified multi-language build, parallel test matrix, and binary release storage |
 
 ### 3. Monorepo Directory Map
 
@@ -1004,12 +1004,12 @@ Measured on a **single physical host** (`2 workers · 4 row-block partitions`), 
 
 | Suite / Workspace | Command | Scope Covered | Status |
 |:---|:---|:---|:---:|
-| **Protocol, Coordinator, TUI, CLI** | `pnpm -r test` | MessagePack golden fixtures, Zod schemas, work-stealing, lease watchdog, TUI tabs, CLI flags (122+ tests across 18 files) | ✅ Passing |
-| **Web Control Plane (`:3000`)** | `pnpm --filter @sharedots/web-frontend test` + `build` | 12 Vitest files (37 tests) covering routes, coordinator proxy, install scripts, notifications, plus 22-route `next build` | ✅ Passing |
-| **Auth & 2FA Backend (`:8000`)** | `pnpm --dir apps/web-backend exec tsc --noEmit` | Full TypeScript verification across JWT, TOTP MFA, MongoDB models, Resend mailers, and room bookmarks | ✅ Passing |
-| **Python `@remote` SDK** | `python -m pytest` | 5 test files, 24 tests covering `cloudpickle` serialization, `.map()`, `.local()`, `gather()`, and fault tolerance | ✅ Passing |
-| **Rust Worker Daemon** | `cargo test --manifest-path Cargo.toml` | 6 unit/integration tests including MsgPack wire parity and Wasmtime WASI fuel-trap execution | ✅ Passing |
-| **Full 8-Step E2E Acceptance** | `bash ./scripts/e2e.sh` | Boots Coordinator + 2 Rust daemons, verifies `2048²` matmul, `SIGKILL` worker-loss recovery, and 25 ms WASI WASM job | ✅ Passing |
+| <img src="https://img.shields.io/badge/-Vitest-6E9F18?logo=vitest&logoColor=white&style=flat-square" height="20"/> **Protocol, Coordinator, TUI, CLI** | `pnpm -r test` | MessagePack golden fixtures, Zod schemas, work-stealing, lease watchdog, TUI tabs, CLI flags (122+ tests across 18 files) | <img src="https://img.shields.io/badge/-Passing-059669?style=flat-square" height="20"/> |
+| <img src="https://img.shields.io/badge/-Next.js-000000?logo=nextdotjs&logoColor=white&style=flat-square" height="20"/> **Web Control Plane (`:3000`)** | `pnpm --filter @sharedots/web-frontend test` + `build` | 12 Vitest files (37 tests) covering routes, coordinator proxy, install scripts, notifications, plus 22-route `next build` | <img src="https://img.shields.io/badge/-Passing-059669?style=flat-square" height="20"/> |
+| <img src="https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square" height="20"/> **Auth & 2FA Backend (`:8000`)** | `pnpm --dir apps/web-backend exec tsc --noEmit` | Full TypeScript verification across JWT, TOTP MFA, MongoDB models, Resend mailers, and room bookmarks | <img src="https://img.shields.io/badge/-Passing-059669?style=flat-square" height="20"/> |
+| <img src="https://img.shields.io/badge/-pytest-0A9EDC?logo=pytest&logoColor=white&style=flat-square" height="20"/> **Python `@remote` SDK** | `python -m pytest` | 5 test files, 24 tests covering `cloudpickle` serialization, `.map()`, `.local()`, `gather()`, and fault tolerance | <img src="https://img.shields.io/badge/-Passing-059669?style=flat-square" height="20"/> |
+| <img src="https://img.shields.io/badge/-Cargo_Test-CE422B?logo=rust&logoColor=white&style=flat-square" height="20"/> **Rust Worker Daemon** | `cargo test --manifest-path Cargo.toml` | 6 unit/integration tests including MsgPack wire parity and Wasmtime WASI fuel-trap execution | <img src="https://img.shields.io/badge/-Passing-059669?style=flat-square" height="20"/> |
+| <img src="https://img.shields.io/badge/-Bash_E2E-4EAA25?logo=gnubash&logoColor=white&style=flat-square" height="20"/> **Full 8-Step E2E Acceptance** | `bash ./scripts/e2e.sh` | Boots Coordinator + 2 Rust daemons, verifies `2048²` matmul, `SIGKILL` worker-loss recovery, and 25 ms WASI WASM job | <img src="https://img.shields.io/badge/-Passing-059669?style=flat-square" height="20"/> |
 
 ### 3. CI/CD Pipeline (`.github/workflows/ci.yml`)
 
@@ -1318,18 +1318,18 @@ Every wire message between TypeScript (`msgpackr`) and Rust (`rmp-serde`) is com
 
 | Workspace / Package | Path | Language | Build / Entrypoint |
 |:---|:---|:---|:---|
-| `@sharedots/protocol` | [`packages/protocol`](packages/protocol) | TypeScript | `tsup` + `generate:schema` + `generate:fixtures` |
-| `@sharedots/presets` | [`packages/presets`](packages/presets) | TypeScript | Shared workload templates & daemon path resolvers |
-| `sharedots` (TS SDK) | [`packages/sdk`](packages/sdk) | TypeScript | Client `Sharedots`, `Room`, `Job`, chunked artifact uploader |
-| `@sharedots/cli` | [`packages/cli`](packages/cli) | TypeScript | `sharedots` CLI binary + Node fallback worker (`node-worker.ts`) |
-| `sharedots` (Python SDK) | [`packages/sdk-python`](packages/sdk-python) | Python | `pyproject.toml`, `@client.remote`, `SharedotsFuture`, `sd.gather()` |
-| `@sharedots/coordinator` | [`apps/coordinator`](apps/coordinator) | TypeScript | Node HTTP/WS server (`:4000`), SQLite WAL, scheduler, ArtifactStore |
-| `@sharedots/tui` | [`apps/tui`](apps/tui) | TypeScript (React/Ink) | 5-tab Ink v5 TUI (`sharedots tui`) |
-| `@sharedots/web-frontend` | [`apps/web-frontend`](apps/web-frontend) | TypeScript (Next.js 14) | Landing, `/how-it-works`, `/animated-explainer`, `/dashboard` (`:3000`) |
-| `apps/web-backend` | [`apps/web-backend`](apps/web-backend) | TypeScript (Express) | MongoDB Atlas Auth, JWT, TOTP 2FA, saved rooms (`:8000`) |
-| `apps/desktop` | [`apps/desktop`](apps/desktop) | TypeScript + Rust (Tauri) | Desktop control shell wrapper |
-| `sharedots-daemon` | [`crates/sharedots-daemon`](crates/sharedots-daemon) | Rust | Native worker daemon (`cargo build --release`) |
-| `@sharedots/engine-*` | [`engines/`](engines/) | TypeScript | `python`, `wasm`, `container`, `gpu`, `ml` (`pytorch`, `tensorflow`, `jax`) |
+| `@sharedots/protocol` | [`packages/protocol`](packages/protocol) | <img src="https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square" height="20"/> | `tsup` + `generate:schema` + `generate:fixtures` |
+| `@sharedots/presets` | [`packages/presets`](packages/presets) | <img src="https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square" height="20"/> | Shared workload templates & daemon path resolvers |
+| `sharedots` (TS SDK) | [`packages/sdk`](packages/sdk) | <img src="https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square" height="20"/> | Client `Sharedots`, `Room`, `Job`, chunked artifact uploader |
+| `@sharedots/cli` | [`packages/cli`](packages/cli) | <img src="https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white&style=flat-square" height="20"/> | `sharedots` CLI binary + Node fallback worker (`node-worker.ts`) |
+| `sharedots` (Python SDK) | [`packages/sdk-python`](packages/sdk-python) | <img src="https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white&style=flat-square" height="20"/> | `pyproject.toml`, `@client.remote`, `SharedotsFuture`, `sd.gather()` |
+| `@sharedots/coordinator` | [`apps/coordinator`](apps/coordinator) | <img src="https://img.shields.io/badge/-SQLite_WAL-003B57?logo=sqlite&logoColor=white&style=flat-square" height="20"/> | Node HTTP/WS server (`:4000`), SQLite WAL, scheduler, ArtifactStore |
+| `@sharedots/tui` | [`apps/tui`](apps/tui) | <img src="https://img.shields.io/badge/-React_Ink-61DAFB?logo=react&logoColor=black&style=flat-square" height="20"/> | 5-tab Ink v5 TUI (`sharedots tui`) |
+| `@sharedots/web-frontend` | [`apps/web-frontend`](apps/web-frontend) | <img src="https://img.shields.io/badge/-Next.js_14-000000?logo=nextdotjs&logoColor=white&style=flat-square" height="20"/> | Landing, `/how-it-works`, `/animated-explainer`, `/dashboard` (`:3000`) |
+| `apps/web-backend` | [`apps/web-backend`](apps/web-backend) | <img src="https://img.shields.io/badge/-Express_Mongo-47A248?logo=mongodb&logoColor=white&style=flat-square" height="20"/> | MongoDB Atlas Auth, JWT, TOTP 2FA, saved rooms (`:8000`) |
+| `apps/desktop` | [`apps/desktop`](apps/desktop) | <img src="https://img.shields.io/badge/-Tauri-24C8DB?logo=tauri&logoColor=black&style=flat-square" height="20"/> | Desktop control shell wrapper |
+| `sharedots-daemon` | [`crates/sharedots-daemon`](crates/sharedots-daemon) | <img src="https://img.shields.io/badge/-Rust-CE422B?logo=rust&logoColor=white&style=flat-square" height="20"/> | Native worker daemon (`cargo build --release`) |
+| `@sharedots/engine-*` | [`engines/`](engines/) | <img src="https://img.shields.io/badge/-WASI_&_ML-654FF0?logo=webassembly&logoColor=white&style=flat-square" height="20"/> | `python`, `wasm`, `container`, `gpu`, `ml` (`pytorch`, `tensorflow`, `jax`) |
 
 ### 2. Root NPM Scripts & Port Allocation
 
@@ -1550,13 +1550,13 @@ Baseline hardware & toolchain verification recorded in [`docs/14_VERIFICATION.md
 
 | Component / Toolchain | Verified Version(s) | Supported Targets / Notes |
 |:---|:---|:---|
-| **Windows Verification Host** | Windows `x86_64` (12th Gen Intel i7-12700H 14C/20T, 15.70 GB RAM) | Full monorepo build, Vitest, pytest, Cargo release daemon, and 8-step E2E suite |
-| **Linux / macOS CI Runners** | `ubuntu-latest`, `macos-latest`, `windows-latest` | Automated `daemon-release-matrix` builds + TS/Python/Rust tests |
-| **Node.js & pnpm** | Node `22.20.0` (min `>=20.0.0`) · `pnpm 10.31.0` | Coordinator, Web Control Plane, Auth Backend, CLI, TUI, and SDK |
-| **Rust & Cargo** | `rustc 1.94.0` (MSRV `1.75+`) · Wasmtime `36` | `sharedots-daemon` zero-warning release binary & `rustdesk` core |
-| **Python & Numerical Stack** | Python `3.11.0` · NumPy `2.1.3` · `cloudpickle >= 3.0` | `@client.remote` SDK, `.map()`, `gather()`, and `.npy` row-block execution |
-| **Android Build Toolchain** | JDK `17` · Android SDK `36` · NDK `27.1.12297006` | `io.sharedots.remote` (`arm64-v8a`) & `com.remotedots.ai.mobile` (Universal 4-ABI) |
-| **Desktop Packaging** | Tauri `2.0` + NSIS (`RemoteDots AI`) · Flutter + SFX (`Remote-Dots`) | Single-file Windows `x64` installers under `compiled_apps/Dekstop apps/` |
+| <img src="https://img.shields.io/badge/-Windows_x64-0078D4?logo=windows&logoColor=white&style=flat-square" height="20"/> **Windows Verification Host** | Windows `x86_64` (12th Gen Intel i7-12700H 14C/20T, 15.70 GB RAM) | Full monorepo build, Vitest, pytest, Cargo release daemon, and 8-step E2E suite |
+| <img src="https://img.shields.io/badge/-GitHub_Actions-2088FF?logo=githubactions&logoColor=white&style=flat-square" height="20"/> **Linux / macOS CI Runners** | `ubuntu-latest`, `macos-latest`, `windows-latest` | Automated `daemon-release-matrix` builds + TS/Python/Rust tests |
+| <img src="https://img.shields.io/badge/-Node.js-339933?logo=nodedotjs&logoColor=white&style=flat-square" height="20"/> **Node.js & pnpm** | Node `22.20.0` (min `>=20.0.0`) · `pnpm 10.31.0` | Coordinator, Web Control Plane, Auth Backend, CLI, TUI, and SDK |
+| <img src="https://img.shields.io/badge/-Rust-CE422B?logo=rust&logoColor=white&style=flat-square" height="20"/> **Rust & Cargo** | `rustc 1.94.0` (MSRV `1.75+`) · Wasmtime `36` | `sharedots-daemon` zero-warning release binary & `rustdesk` core |
+| <img src="https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white&style=flat-square" height="20"/> **Python & Numerical Stack** | Python `3.11.0` · NumPy `2.1.3` · `cloudpickle >= 3.0` | `@client.remote` SDK, `.map()`, `gather()`, and `.npy` row-block execution |
+| <img src="https://img.shields.io/badge/-Android_SDK-3DDC84?logo=android&logoColor=black&style=flat-square" height="20"/> **Android Build Toolchain** | JDK `17` · Android SDK `36` · NDK `27.1.12297006` | `io.sharedots.remote` (`arm64-v8a`) & `com.remotedots.ai.mobile` (Universal 4-ABI) |
+| <img src="https://img.shields.io/badge/-Tauri_&_Flutter-24C8DB?logo=tauri&logoColor=black&style=flat-square" height="20"/> **Desktop Packaging** | Tauri `2.0` + NSIS (`RemoteDots AI`) · Flutter + SFX (`Remote-Dots`) | Single-file Windows `x64` installers under `compiled_apps/Dekstop apps/` |
 
 ---
 
@@ -1566,14 +1566,14 @@ Baseline hardware & toolchain verification recorded in [`docs/14_VERIFICATION.md
 
 | Milestone | Scope | Status |
 |:---:|:---|:---:|
-| **M0–M2** | Monorepo, CI pipeline, Zod/MsgPack protocol, HMAC auth, SQLite WAL, Rust daemon & hardware discovery | ✅ Complete |
-| **M3–M4** | TypeScript SDK, resource-aware scheduler, reservation ledger, chunked ArtifactStore, `.npy` aggregation, `SIGKILL` recovery | ✅ Complete |
-| **M5–M6** | Real benchmarks, 8-step E2E suite, Wasmtime WASI fuel/epoch sandbox, OCI `--network=none` executor | ✅ Complete |
-| **M7–M8** | Ink v5 TUI, Tailscale mesh probe, QR pairing, Python `@client.remote` / `.map()` / `SharedotsFuture` / `sd.gather()` | ✅ Complete |
-| **M9–M10** | Dynamic work-stealing micro-chunking, lease watchdog, Next.js Control Plane (`:3000`), Express/MongoDB 2FA (`:8000`), Remote-Dots & RemoteDots AI releases | ✅ Complete |
-| **M11** | Native GPU kernel execution across `CUDA`, `ROCm`, and `Metal` (`engines/gpu`) | 🔜 In Progress |
-| **M12** | Full Distributed ML training execution (`PyTorch` DDP/pipeline, `TensorFlow`, `JAX` in `engines/ml`) | 🔜 In Progress |
-| **M13–M14** | Prometheus metrics, OpenTelemetry tracing, and multi-coordinator global mesh federation | 🔜 Planned |
+| **M0–M2** | Monorepo, CI pipeline, Zod/MsgPack protocol, HMAC auth, SQLite WAL, Rust daemon & hardware discovery | <img src="https://img.shields.io/badge/-Complete-059669?style=flat-square" height="20"/> |
+| **M3–M4** | TypeScript SDK, resource-aware scheduler, reservation ledger, chunked ArtifactStore, `.npy` aggregation, `SIGKILL` recovery | <img src="https://img.shields.io/badge/-Complete-059669?style=flat-square" height="20"/> |
+| **M5–M6** | Real benchmarks, 8-step E2E suite, Wasmtime WASI fuel/epoch sandbox, OCI `--network=none` executor | <img src="https://img.shields.io/badge/-Complete-059669?style=flat-square" height="20"/> |
+| **M7–M8** | Ink v5 TUI, Tailscale mesh probe, QR pairing, Python `@client.remote` / `.map()` / `SharedotsFuture` / `sd.gather()` | <img src="https://img.shields.io/badge/-Complete-059669?style=flat-square" height="20"/> |
+| **M9–M10** | Dynamic work-stealing micro-chunking, lease watchdog, Next.js Control Plane (`:3000`), Express/MongoDB 2FA (`:8000`), Remote-Dots & RemoteDots AI releases | <img src="https://img.shields.io/badge/-Complete-059669?style=flat-square" height="20"/> |
+| **M11** | Native GPU kernel execution across `CUDA`, `ROCm`, and `Metal` (`engines/gpu`) | <img src="https://img.shields.io/badge/-In_Progress-0EA5E9?style=flat-square" height="20"/> |
+| **M12** | Full Distributed ML training execution (`PyTorch` DDP/pipeline, `TensorFlow`, `JAX` in `engines/ml`) | <img src="https://img.shields.io/badge/-In_Progress-0EA5E9?style=flat-square" height="20"/> |
+| **M13–M14** | Prometheus metrics, OpenTelemetry tracing, and multi-coordinator global mesh federation | <img src="https://img.shields.io/badge/-Planned-6B7280?style=flat-square" height="20"/> |
 
 ### 2. Documentation & Governance Index
 
@@ -1593,9 +1593,9 @@ Baseline hardware & toolchain verification recorded in [`docs/14_VERIFICATION.md
 
 | Maintainer | GitHub | Core Ownership |
 |:---|:---|:---|
-| **Rachit Tiwari** | [`@Rachit-Tiwari-7`](https://github.com/Rachit-Tiwari-7) | Protocol, Coordinator, Work-Stealing Scheduler, Rust Daemon, CLI, Ink TUI & Standard Remote-Dots (`.exe` / `.apk`) |
-| **Mausam Kar** | [`@Mausam5055`](https://github.com/Mausam5055) | Web Control Plane (`:3000`), Auth & 2FA Backend (`:8000`), RemoteDots AI Suite (`.exe` / CLI Proxy), SEO & Documentation |
-| **Yamin** | [`@ShaikhWarsi`](https://github.com/ShaikhWarsi) | Python `@remote` SDK, Execution Engines (`Python`/`WASI`/`OCI`/`ML`), Tauri Desktop Shell, Mobile & Platform Packaging |
+| **Rachit Tiwari** | [![Rachit-Tiwari-7](https://img.shields.io/badge/-@Rachit--Tiwari--7-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/Rachit-Tiwari-7) | Protocol, Coordinator, Work-Stealing Scheduler, Rust Daemon, CLI, Ink TUI & Standard Remote-Dots (`.exe` / `.apk`) |
+| **Mausam Kar** | [![Mausam5055](https://img.shields.io/badge/-@Mausam5055-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/Mausam5055) | Web Control Plane (`:3000`), Auth & 2FA Backend (`:8000`), RemoteDots AI Suite (`.exe` / CLI Proxy), SEO & Documentation |
+| **Yamin** | [![ShaikhWarsi](https://img.shields.io/badge/-@ShaikhWarsi-181717?logo=github&logoColor=white&style=flat-square)](https://github.com/ShaikhWarsi) | Python `@remote` SDK, Execution Engines (`Python`/`WASI`/`OCI`/`ML`), Tauri Desktop Shell, Mobile & Platform Packaging |
 
 <br/>
 
