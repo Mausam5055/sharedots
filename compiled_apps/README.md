@@ -4,9 +4,11 @@ Prebuilt **Remote-Dots** and **RemoteDots AI** desktop/mobile installers synchro
 
 ## Desktop Installers (`compiled_apps/Dekstop apps/`)
 
+- `Dekstop apps/Sharedots-Desktop-Setup.exe` (~5.91 MiB) — Tauri 2 Windows x64 NSIS installer for **Sharedots Desktop** (`apps/desktop`, `v0.1.0`, `com.sharedots.desktop`), embedding `sharedots_daemon::supervisor` for joining rooms via `sd_join_` invite code, pausing/resuming compute sharing, and viewing live worker metrics.
 - `Dekstop apps/Remote-Dots-Setup.exe` (~31.4 MiB) — Single-file Windows x64 installer for **Standard Remote-Dots** (`services/rustdesk`, AGPL-3.0, mirrored at `apps/web-frontend/public/downloads/Remote-Dots-Setup.exe`). Installs into `%LOCALAPPDATA%\Programs\Remote-Dots`, adds Start Menu & Desktop shortcuts, registers Windows Apps & Features uninstaller, and launches `Remote-Dots.exe`.
 - `Dekstop apps/RemoteDots-AI-Desktop-Setup.exe` (~47.0 MiB) — Stable Tauri 2 Windows x64 NSIS installer for **RemoteDots AI** (`services/remotedots-ai/remotedots-ai-desktop`, `0.1.0-alpha.4`, bundles `uv.exe`, `pinchtab.exe`, `git-bash`, `remotedots-ai-server`, and `remotedots-ai-cli-proxy`; mirrored at `apps/web-frontend/public/downloads/RemoteDots-AI-Desktop-Setup.exe`).
 - `Dekstop apps/RemoteDots-AI-Desktop-Beta-Setup.exe` (~47.1 MiB) — Latest beta Windows x64 NSIS installer (`0.1.0-alpha.4-beta`) with `main.ts` `provider_auth` persistence, `codex-direct-session.ts` dynamic model lookup, and `openai-adapter.ts` Codex tool-call routing fixes (mirrored at `apps/web-frontend/public/downloads/RemoteDots-AI-Desktop-Beta-Setup.exe`).
+- `sharedots-daemon-win64.zip` (~6.69 MiB) — Standalone Windows x64 release binary for `sharedots-daemon.exe` (`crates/sharedots-daemon`, `v0.1.0`).
 - `sharedots-remote-win64.zip` (~31.1 MiB) — Portable Windows x64 zip payload used by `services/rustdesk/scripts/build_windows_installer.ps1`.
 
 ## Android APKs (`compiled_apps/android/`)

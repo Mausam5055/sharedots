@@ -584,8 +584,10 @@ All prebuilt Windows installers (`.exe`), portable archives (`.zip`), and signed
 | <img src="https://img.shields.io/badge/-Tauri_2_NSIS-24C8DB?logo=tauri&logoColor=black&style=flat-square" height="20"/> **RemoteDots AI (Stable)** | `RemoteDots-AI-Desktop-Setup.exe` | `v0.1.0-alpha.4` | Windows `x64` NSIS | 47.04 MiB | [![Download](https://img.shields.io/badge/Download-alpha.4_.exe-7C3AED?style=flat-square&logo=github)](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-desktop-v0.1.0-alpha.4/RemoteDots-AI-Desktop-Setup.exe) |
 | <img src="https://img.shields.io/badge/-Tauri_2_Beta-7C3AED?logo=tauri&logoColor=white&style=flat-square" height="20"/> **RemoteDots AI (Beta)** | `RemoteDots-AI-Desktop-Beta-Setup.exe` | `v0.1.0-alpha.4-beta` | Windows `x64` NSIS | 47.05 MiB | [![Download](https://img.shields.io/badge/Download-alpha.4--beta_.exe-6D28D9?style=flat-square&logo=github)](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-desktop-v0.1.0-alpha.4/RemoteDots-AI-Desktop-Beta-Setup.exe) |
 | <img src="https://img.shields.io/badge/-Expo_Universal_APK-000020?logo=expo&logoColor=white&style=flat-square" height="20"/> **RemoteDots AI Mobile** | `remotedots-ai-mobile.apk` | `v0.1.0-alpha.3` (`code 1`) | `com.remotedots.ai.mobile` · 4-ABI | 164.39 MiB | [![Download](https://img.shields.io/badge/Download-alpha.3_.apk-7C3AED?style=flat-square&logo=android&logoColor=white)](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-mobile-v0.1.0-alpha.3/remotedots-ai-mobile.apk) |
+| <img src="https://img.shields.io/badge/-Tauri_2_NSIS-24C8DB?logo=tauri&logoColor=black&style=flat-square" height="20"/> **Sharedots Desktop** | `Sharedots-Desktop-Setup.exe` | `v0.1.0` | `com.sharedots.desktop` · `x64` NSIS | 5.91 MiB | [![Download](https://img.shields.io/badge/Download-v0.1.0_.exe-059669?style=flat-square&logo=github)](https://github.com/Mausam5055/sharedots/releases/download/v0.1.0/Sharedots-Desktop-Setup.exe) |
+| <img src="https://img.shields.io/badge/-Rust_Daemon_CLI-CE422B?logo=rust&logoColor=white&style=flat-square" height="20"/> **Sharedots Daemon** | `sharedots-daemon-win64.zip` | `v0.1.0` | Windows `x64` Release Binary | 6.69 MiB | [![Download](https://img.shields.io/badge/Download-v0.1.0_.zip-CE422B?style=flat-square&logo=rust&logoColor=white)](https://github.com/Mausam5055/sharedots/releases/download/v0.1.0/sharedots-daemon-win64.zip) |
 
-> **Unified Platform Release:** All 6 binaries plus [`SHA256SUMS.txt`](compiled_apps/SHA256SUMS.txt) are also bundled in the latest release [**`v0.1.0`**](https://github.com/Mausam5055/sharedots/releases/tag/v0.1.0).
+> **Unified Platform Release:** All 8 binaries plus [`SHA256SUMS.txt`](compiled_apps/SHA256SUMS.txt) are also bundled in the latest release [**`v0.1.0`**](https://github.com/Mausam5055/sharedots/releases/tag/v0.1.0).
 
 ### 2. Cryptographic Verification (`SHA-256`) & Web Download Overrides
 
@@ -597,6 +599,8 @@ All prebuilt Windows installers (`.exe`), portable archives (`.zip`), and signed
 | `RemoteDots-AI-Desktop-Setup.exe` | `46344b518b5821dbab5282ff1a0d95d5c7fbe809e410d20b5863bf8976961639` | `/downloads/RemoteDots-AI-Desktop-Setup.exe` | `NEXT_PUBLIC_AI_WINDOWS_STABLE_DOWNLOAD_URL` |
 | `RemoteDots-AI-Desktop-Beta-Setup.exe` | `490be1adc3e34258b16c7174592ead2653a8166a1714e8a2529efa6997fb1e82` | `/downloads/RemoteDots-AI-Desktop-Beta-Setup.exe` | `NEXT_PUBLIC_AI_WINDOWS_BETA_DOWNLOAD_URL` |
 | `remotedots-ai-mobile.apk` | `bede358c2182be4a546f077ee82a1c63790e893803cd7a7dc467e3862547e8f5` | `/downloads/remotedots-ai-mobile.apk` | `NEXT_PUBLIC_AI_ANDROID_DOWNLOAD_URL` |
+| `Sharedots-Desktop-Setup.exe` | `b201a836b694a1272dd4ffd64c7afd7b781bb6e275f89b65277adc242fae7c38` | *(Release / Repo LFS)* | — |
+| `sharedots-daemon-win64.zip` | `585e45a52fe06015c47d0dda033e31738484aa9525aff3d4c62a1004bd3b28fb` | *(Release / Repo LFS)* | — |
 
 ### 3. Rebuilding & Re-Staging Installers
 
