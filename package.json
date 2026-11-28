@@ -1,0 +1,53 @@
+{
+  "name": "sharedots-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sharedots — Universal Distributed Compute Network",
+  "packageManager": "pnpm@10.31.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "vitest run",
+    "test:workspace": "pnpm -r test",
+    "test:python": "pytest",
+    "test:rust": "cargo test --manifest-path Cargo.toml",
+    "test:all": "node scripts/run-tests-parallel.mjs",
+    "test:serial": "vitest run && pytest && cargo test --manifest-path Cargo.toml",
+    "test:shuffle": "vitest run --sequence.shuffle",
+    "test:shard1": "vitest run --shard=1/2",
+    "test:shard2": "vitest run --shard=2/2",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean",
+    "coordinator:dev": "pnpm --filter @sharedots/coordinator dev",
+    "coordinator:start": "pnpm --filter @sharedots/coordinator start",
+    "web-frontend:dev": "pnpm --filter @sharedots/web-frontend dev",
+    "web-frontend:build": "pnpm --filter @sharedots/web-frontend build",
+    "frontend:dev": "pnpm --filter @sharedots/web-frontend dev",
+    "frontend:build": "pnpm --filter @sharedots/web-frontend build",
+    "dashboard:dev": "pnpm --filter @sharedots/web-frontend dev",
+    "dashboard:build": "pnpm --filter @sharedots/web-frontend build",
+    "daemon:build": "cargo build --release --manifest-path Cargo.toml",
+    "daemon:test": "cargo test --manifest-path Cargo.toml",
+    "remote:stage": "powershell -ExecutionPolicy Bypass -File services/rustdesk/scripts/stage_compiled_apps.ps1",
+    "protocol:schema": "pnpm --filter @sharedots/protocol generate:schema",
+    "protocol:fixtures": "pnpm --filter @sharedots/protocol generate:fixtures",
+    "bench": "node scripts/bench/run-matrix-bench.mjs",
+    "e2e": "bash ./scripts/e2e.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "bcrypt",
+      "better-sqlite3",
+      "esbuild",
+      "msgpackr-extract"
+    ]
+  }
+}
