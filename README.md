@@ -95,7 +95,10 @@
 | # | Section | Scope |
 |:---:|:---|:---|
 | 1 | [Platform Previews](#platform-previews) | Live captures across web, 3D mesh, TUI, downloads, and Android |
-| 2 | [Core Compute Mesh Architecture](#core-compute-mesh-architecture) | Control plane, data plane, scheduling, work-stealing, and lifecycle |
+| 2 | [Why Sharedots — Open-Source Vision &amp; Thesis](#why-sharedots--open-source-vision--thesis) | Problem statement, open-source principles, and unified compute+control goal |
+| 3 | [Feasibility, Economic &amp; Technical Viability](#feasibility-economic--technical-viability) | Cost comparison, fault tolerance, sandbox safety, and production viability |
+| 4 | [Step-by-Step Installation &amp; Usage Playbook](#step-by-step-installation--usage-playbook) | Zero-to-cluster guide for prebuilt APK/EXE, CLI/TUI, and multi-device ML |
+| 5 | [Core Compute Mesh Architecture](#core-compute-mesh-architecture) | Control plane, data plane, scheduling, work-stealing, and lifecycle |
 | 3 | [Distributed ML &amp; Execution Engines](#distributed-ml--execution-engines) | Pooled multi-machine ML training, Python `@remote`, WASI WASM, OCI |
 | 4 | [Wire Protocol &amp; Cryptographic Security](#wire-protocol--cryptographic-security) | Zod schemas, 256 KB MsgPack frames, HMAC-SHA256, chunked HTTP artifacts |
 | 5 | [Web Control Plane, Telemetry &amp; Auth/2FA](#web-control-plane-telemetry--auth2fa) | Next.js `:3000`, Express/MongoDB `:8000`, TOTP 2FA, Judge &amp; Demo modes |
@@ -124,6 +127,118 @@
 | 28 | [Declarative `JobSpec v1` Contract](#declarative-jobspec-v1-contract) | Exact runtime enums, execution strategies, resource bounds, and retry limits |
 | 29 | [Verified Host &amp; Toolchain Matrix](#verified-host--toolchain-matrix) | Tested OS, compiler, runtime, and Android/Windows build toolchains |
 | 30 | [Roadmap, Governance &amp; Contributors](#roadmap-governance--contributors) | Milestones M0–M14, security/privacy policies, and core engineering team |
+
+---
+
+## Why Sharedots — Open-Source Vision & Thesis
+
+### 1. The Idle Compute Paradox
+
+Every engineering team, university lab, and hackathon squad sits on **tens of CPU cores, dozens of gigabytes of RAM, and discrete GPUs** spread across personal laptops, spare desktops, and phones — yet almost all of that hardware sits at `<10%` utilization while developers still pay recurring cloud bills for burst compute, matrix sweeps, and ML training jobs. Existing cluster tools fail everyday builders for three reasons:
+
+| Pain Point in Legacy Clusters | Why Teams Abandon Them | How Sharedots Solves It |
+|:---|:---|:---|
+| **Complex Setup (Kubernetes / Ray / Slurm)** | Requires homogeneous Linux VMs, root privileges, YAML manifests, and static IPs | Single `sharedots up` / `sharedots join sd_join_...` command works natively across Windows, macOS, and Linux in under 30 seconds |
+| **Untrusted Execution Risk** | Sharing a friend's or lab's machine normally exposes full filesystem & env secrets | HMAC-signed task manifests + Wasmtime WASI fuel/memory sandboxes + OCI `--network=none` + scrubbed Python subprocesses |
+| **Disconnected Control & Access** | Running jobs on remote workstations forces SSH tunneling or separate remote desktop tools | Unifies distributed compute orchestration with 60fps P2P **Remote-Dots** desktop streaming and **RemoteDots AI** voice/mobile control |
+
+### 2. Why Apache-2.0 Open Source
+
+Sharedots is released under the **Apache License 2.0** (`LICENSE`) with zero proprietary lock-in so students, researchers, and organizations can audit every byte crossing the wire:
+
+| Open-Source Pillar | Implementation Proof in This Repository |
+|:---|:---|
+| **Auditable Cryptography** | Every HMAC-SHA256 signing vector and Zod-generated JSON Schema is published in `packages/protocol/` and verified in CI |
+| **Self-Hostable Control Plane** | Coordinator (`:4000`), Web UI (`:3000`), and Auth Server (`:8000`) run identically on localhost, LAN, Tailscale, or Render/Vercel |
+| **Contributor Resource Sovereignty** | Workers strictly enforce `--cpu-limit`, `--memory-limit`, and `--cache-max-mb` so contributors never sacrifice host responsiveness |
+| **Zero-Key AI Accessibility** | RemoteDots AI's `remotedots-ai-cli-proxy` lets developers reuse existing Claude, Gemini, or ChatGPT Plus logins from mobile |
+
+---
+
+## Feasibility, Economic & Technical Viability
+
+### 1. Four-Pillar Feasibility Analysis
+
+```mermaid
+flowchart LR
+    TECH["Technical Feasibility\nRust + MsgPack + SQLite WAL\nVerified 8-Step E2E & SIGKILL"] --> VIABLE["Production-Capable\nUnified Fabric"]
+    ECON["Economic Feasibility\n$0 Idle Peer Hardware vs.\nHourly Cloud GPU/CPU Bills"] --> VIABLE
+    SEC["Security Feasibility\nHMAC-SHA256 + WASI Fuel\n+ TOTP 2FA + Away Mode"] --> VIABLE
+    UX["Adoption Feasibility\n1-Line CLI · QR Pair · APK/EXE\n+ Tailscale Zero-Config NAT"] --> VIABLE
+```
+
+| Dimension | Feasibility Evidence & Constraints | Risk Mitigation Built Into Sharedots |
+|:---|:---|:---|
+| **Technical & Fault-Tolerance** | Verified `2048 × 2048` float32 distributed matmul (`np.allclose` max error `1.07 × 10⁻⁴`) and live `SIGKILL` mid-job recovery in `scripts/e2e.sh` | Work-stealing micro-chunking + `maxExpiresAt` anti-hoarding leases + atomic reservation release prevent slow or crashed nodes from stalling clusters |
+| **Network & Transfer Overhead** | Loopback/WAN HTTP transfer adds latency on tiny sub-100 ms tasks (`1,591 ms` distributed vs `62.6 ms` local NumPy on `2048²`) | Chunked HTTP `Range` resume + SHA-256 LRU worker cache (`--cache-max-mb`) amortize dataset transfers across multi-epoch ML & heavy compute sweeps |
+| **Economic & Cost Viability** | Pools sunk-cost laptops, campus desktops, and free-tier nodes at `$0` marginal compute cost vs. `$0.50–$4.00/hr` cloud VMs | Optional cloud bursting: mix free local machines with one cloud Coordinator (`sharedots.onrender.com`) or Tailscale mesh |
+| **Security & Multi-Tenancy** | Untrusted code on personal laptops is dangerous without strict isolation | Room-scoped HMAC secrets, manifest verification before spawn, Wasmtime linear-memory/fuel caps, `--network=none` OCI, and PIN Away Mode |
+
+---
+
+## Step-by-Step Installation & Usage Playbook
+
+Choose **Track A** (prebuilt `.exe` & `.apk` installers in 60 seconds), **Track B** (full distributed compute mesh & ML from source), or combine both across your devices.
+
+### Track A — Prebuilt Desktop & Android Installers (60-Second Setup)
+
+```mermaid
+flowchart LR
+    A["1. Download Binary\n/#download or GitHub Releases"] --> B["2. Install Host (.exe)\nRemote-Dots or RemoteDots AI"]
+    B --> C["3. Install Mobile (.apk)\nAndroid 8.0+ Biometric Lock"]
+    C --> D["4. Pair via QR / Code\nLAN · Tailscale · Tunnel"]
+    D --> E["5. Operate Desktop\n60fps Trackpad or AI + Joystick"]
+```
+
+| Step | Standard Remote-Dots (`v1.5.3`) | RemoteDots AI Pro (`0.1.0-alpha.*`) |
+|:---:|:---|:---|
+| **1. Install Windows Host** | Run [`Remote-Dots-Setup.exe`](https://github.com/Mausam5055/sharedots/releases/download/remote-dots-v1.5.3/Remote-Dots-Setup.exe) (installs to `%LOCALAPPDATA%\Programs\Remote-Dots` + optional Windows Service) | Run [`RemoteDots-AI-Desktop-Setup.exe`](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-desktop-v0.1.0-alpha.4/RemoteDots-AI-Desktop-Setup.exe) (or Beta) and wait until server status shows **Running** |
+| **2. Configure Auth / AI** | Set permanent access password or accept one-time session confirmation | Open Desktop **Settings** -> paste API key **OR** click **Start** beside `Claude` (`:3456`), `Gemini` (`:3457`), or `Codex` (`:3458`) CLI proxy |
+| **3. Install Android APK** | Sideload [`sharedots-remote-android.apk`](https://github.com/Mausam5055/sharedots/releases/download/remote-dots-v1.5.3/sharedots-remote-android.apk) (`io.sharedots.remote`) | Sideload [`remotedots-ai-mobile.apk`](https://github.com/Mausam5055/sharedots/releases/download/remotedots-ai-mobile-v0.1.0-alpha.3/remotedots-ai-mobile.apk) (`com.remotedots.ai.mobile`) |
+| **4. Pair & Operate** | Enter peer ID + password for 60fps direct touch/trackpad control | Scan Desktop **Home** QR (or **Temp QR**), toggle **SUB** mode if using CLI proxy, speak/type prompts or rotate to Landscape for Virtual Joystick |
+
+### Track B — Full Distributed Compute Mesh from Source (Step-by-Step)
+
+1. **Install Prerequisites & Clone with Git LFS:**
+   ```bash
+   git lfs install
+   git clone https://github.com/Mausam5055/sharedots.git
+   cd sharedots
+   ```
+2. **Build TypeScript Workspaces, Python SDK & Rust Worker Daemon:**
+   ```bash
+   pnpm install
+   pnpm -r build
+   pip install numpy cloudpickle
+   cargo build --release --manifest-path Cargo.toml
+   ```
+3. **Boot the Core Stack (4 Terminals):**
+   ```bash
+   # Terminal 1 — Coordinator Control & Artifact Plane (:4000)
+   pnpm coordinator:dev
+
+   # Terminal 2 — Express Auth, 2FA & Saved Rooms Server (:8000)
+   cp apps/web-backend/.env.example apps/web-backend/.env   # configure MONGO_URI & JWT secrets
+   pnpm --dir apps/web-backend dev
+
+   # Terminal 3 — Next.js Web Control Plane (:3000)
+   pnpm dashboard:dev
+
+   # Terminal 4 — Ink v5 Terminal UI (Create Room -> Displays sd_join_ QR & Code)
+   pnpm --filter @sharedots/tui dev
+   ```
+4. **Join Additional Laptops / Cloud Nodes into Your Room:**
+   ```bash
+   # On Machine 2 (LAN or Tailscale) — contribute up to 75% CPU and 8 GB RAM
+   node packages/cli/dist/index.js join sd_join_<INVITE_CODE> --cpu-limit 75 --memory-limit 8192
+   ```
+5. **Execute a Distributed Compute / ML Workload & Inspect Live Telemetry:**
+   ```bash
+   # Run 2048x2048 distributed matrix multiplication across connected nodes
+   node examples/matrix-multiplication/run.mjs --coordinator http://localhost:4000 --room <ROOM_ID> --token <SECRET> --size 2048 --partitions 4
+
+   # Or press [w] inside the Ink TUI to launch http://localhost:3000/dashboard pre-authenticated to your room
+   ```
 
 ---
 
