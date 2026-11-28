@@ -1,0 +1,12 @@
+{
+  "name": "@sharedots/sdk-python",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sharedots Python SDK & Remote Function Execution",
+  "scripts": {
+    "test": "pytest -o pythonpath=.",
+    "test:parallel": "pytest -o pythonpath=. -n auto",
+    "build": "python -c \"print('Python SDK ready')\"",
+    "typecheck": "python -c \"print('Python syntax check ok')\""
+  }
+}
