@@ -65,7 +65,7 @@ Keep a running `## [Unreleased]` section at the top. Add notable changes as you 
 ```markdown
 ## [Unreleased]
 
-## Desktop [0.1.0-alpha.1] - 2026-04-04
+## Desktop [0.1.0-alpha.1] - 2026-11-28
 
 ### Added
 - Cross-platform dependency installation

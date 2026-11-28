@@ -9,7 +9,7 @@ key.properties
 *.exe
 *.apk
 *.a
-sharedots_v2_backup.zip
+sharedots_backup.zip
 
 # Dependencies & Package Managers
 node_modules/
@@ -81,6 +81,8 @@ plans/
 
 # Logs & Diagnostics
 *.log
+logs/
+*-audit.json
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -122,10 +124,17 @@ scraped_static/
 **/api/subdomains/
 **/subdomains/*.txt
 
-# Keep compiled release binaries in compiled_apps/ and web downloads (tracked via Git LFS)
+# Keep tracked release binaries in root compiled_apps/ and web downloads (unpacked windows/ stays local)
 !compiled_apps/
-!compiled_apps/**
-compiled_apps/windows/
+!compiled_apps/README.md
+!compiled_apps/Remote-Dots-Setup.exe
+!compiled_apps/sharedots-remote-win64.zip
+!compiled_apps/android/
+!compiled_apps/android/*.apk
+compiled_apps/android/remotedots-ai-mobile.apk
 !apps/web-frontend/public/downloads/
 !apps/web-frontend/public/downloads/*.exe
 !apps/web-frontend/public/downloads/*.apk
+apps/web-frontend/public/downloads/remotedots-ai-mobile.apk
+compiled_apps/windows/
+

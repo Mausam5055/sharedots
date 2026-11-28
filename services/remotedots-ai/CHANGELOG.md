@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## Desktop [0.1.0-alpha.4] - 2026-04-07
+## Desktop [0.1.0-alpha.4] - 2026-11-28
 
 ### Added
 - `open_file` tool - open any file in its default application (cross-platform: `os.startfile` on Windows, `open` on macOS, `xdg-open` on Linux)
@@ -33,20 +33,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Code quality: moved ctypes `EnumWindows` callback type to module-level static to avoid recreation overhead on every window enumeration; consolidated redundant window polling logic
 - Execution agent prompt: removed misleading `execute_cli` examples for launching apps; added prominent rule to use `open_file`/`launch_app` instead
 
-## Desktop [0.1.0-alpha.3] - 2026-04-06
+## Desktop [0.1.0-alpha.3] - 2026-11-28
 
 ### Fixed
 - App failed to find remotedots-ai-server on launch (NSIS installer) - resource path resolution now searches all candidate directories across all install methods
 - CLI proxy ("Start" button in Settings) failed on installed builds - proxy is now bundled into resources
 - Updated model descriptions in Settings: Gemini 3.1 Pro, GPT-5.4
 
-## Desktop [0.1.0-alpha.2] - 2026-04-06
+## Desktop [0.1.0-alpha.2] - 2026-11-28
 
 ### Fixed
 - Portable zip now includes all bundled resources (remotedots-ai-server, uv, PinchTab, MinGit) - previously only contained the bare exe
 - Scoop manifest: removed `extract_dir` that caused `_tmp` cleanup error on install
 
-## Desktop [0.1.0-alpha.1] - 2026-04-06
+## Desktop [0.1.0-alpha.1] - 2026-11-28
 
 ### Added
 - First-launch setup wizard with automatic GPU detection and ML dependency installation
@@ -75,7 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - First-launch setup runs in the background so the app window loads immediately
 - First-launch dependency install emits structured progress events (stage, message, detail)
 
-## Mobile [0.1.0-alpha.3] - 2026-04-07
+## Mobile [0.1.0-alpha.3] - 2026-11-28
 
 ### Added
 - Intervention card now collapses long commands behind a `Show more`/`Show less` toggle (>200 chars) so the Execute Anyway / Abort buttons stay reachable without scrolling
@@ -83,14 +83,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 - `QuickActionBar` crashed with `TypeError: Cannot read property 'displayName' of undefined` because `Text` was imported as a named export instead of the default - fixed the import
 
-## Mobile [0.1.0-alpha.2] - 2026-04-06
+## Mobile [0.1.0-alpha.2] - 2026-11-28
 
 ### Fixed
 - Release APK failed to connect to server over LAN - Android blocked cleartext `ws://` traffic in release builds
 - iOS local networking allowed via `NSAllowsLocalNetworking` for LAN connections
 - EAS Build failed due to invalid backup XML exclude rules (FullBackupContent lint error)
 
-## Mobile [0.1.0-alpha.1] - 2026-04-06
+## Mobile [0.1.0-alpha.1] - 2026-11-28
 
 ### Added
 - Initial mobile app with QR code pairing, voice commands, and remote control
