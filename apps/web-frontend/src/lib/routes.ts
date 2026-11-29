@@ -1,4 +1,4 @@
-﻿export const APP_ROUTES = {
+export const APP_ROUTES = {
   home: "/",
   howItWorks: "/how-it-works",
   animatedExplainer: "/animated-explainer",
